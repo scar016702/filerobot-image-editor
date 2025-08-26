@@ -168,11 +168,12 @@ const SaveButton = () => {
       typeof onBeforeSave === 'function' &&
       onBeforeSave(imageFileInfo) === false
     ) {
-      validateInfoThenSave();
-      return;
+      // validateInfoThenSave();
+      // return;
     }
+    validateInfoThenSave();
 
-    setIsModalOpened(true);
+    // setIsModalOpened(true);
   };
 
   const resizeImageFile = (newSize) => {
@@ -269,7 +270,7 @@ const SaveButton = () => {
       <ButtonWithMenu
         className="FIE_topbar-save"
         color="primary"
-        onClick={triggerSaveHandler}
+        onClick={startSaving}
         menuPosition="bottom"
         menuFromBtn
         label={menuItems.length > 0 ? t('saveAs') : t('save')}

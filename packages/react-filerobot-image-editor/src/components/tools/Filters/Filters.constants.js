@@ -11,16 +11,12 @@ export const AVAILABLE_FILTERS = [
     filterFn: null,
   },
   {
-    label: 'Invert',
-    filterFn: konvaFilters.Invert,
-  },
-  {
-    label: 'Black & White',
-    filterFn: CustomKonvaFilters.BlackAndWhite,
-  },
-  {
     label: 'Sepia',
     filterFn: konvaFilters.Sepia,
+  },
+  {
+    label: 'Invert',
+    filterFn: konvaFilters.Invert,
   },
   {
     label: 'Solarize',
@@ -33,6 +29,10 @@ export const AVAILABLE_FILTERS = [
   {
     label: 'Gingham',
     filterFn: CustomKonvaFilters.Gingham,
+  },
+  {
+    label: 'Black & White',
+    filterFn: CustomKonvaFilters.BlackAndWhite,
   },
   {
     label: 'Moon',

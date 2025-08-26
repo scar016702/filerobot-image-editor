@@ -17,12 +17,17 @@ const ConfirmationModal = ({ children, isReset }) => {
     dispatch,
     isResetted = true,
     haveNotSavedChanges,
-    config: { onClose },
   } = useStore();
+
+  const { onClose } = config;
 
   const [isModalOpened, setIsModalOpened] = useState(false);
 
-  const WarningIcon = () => <Warning color={theme.palette.warning} size={25} />;
+  // eslint-disable-next-line
+  const WarningIcon = useCallback(
+    () => <Warning color={theme.palette.warning} size={25} />,
+    [theme.palette.warning],
+  );
 
   //   Hacky solution for avoiding (zoom & image info) components go to right if we have no close button.
   if (typeof onClose !== 'function' && !isReset) {
@@ -49,10 +54,23 @@ const ConfirmationModal = ({ children, isReset }) => {
     dispatchReset();
   };
 
+  // JSP 환경에서 닫기 버튼이 정상적으로 동작하도록 수정
+  // haveNotSavedChanges가 true일 때도 바로 닫기 동작을 수행
+  const handleCloseClick = () => {
+    if (isResetted) {
+      closeWithReason();
+    } else if (config.isJspEnvironment || config.skipCloseConfirmation) {
+      // config 옵션으로 확인 모달 건너뛰기 제어
+      closeWithReason();
+    } else {
+      openModal();
+    }
+  };
+
   return (
     <>
       {React.cloneElement(children, {
-        onClick: isResetted ? closeWithReason : openModal,
+        onClick: handleCloseClick,
       })}
 
       {isModalOpened && (
